@@ -168,3 +168,35 @@ void loadDictionary(TrieNode* root, const string &filename) {
 
     cout << "Dictionary loaded successfully!\n";
 }
+
+// ---------------- LIVE SUGGEST MODE ----------------
+void liveSuggest(TrieNode* root) {
+    string prefix = "";
+    char c;
+
+    cout << "\nStart typing letter by letter (type '!' to exit live mode):\n";
+
+    while (true) {
+        cout << "Current prefix: " << prefix << " (Type next char or '!' to exit)\n> ";
+        
+        if (!(cin >> c)) {
+             cout << "Input error or end of file.\n";
+             break;
+        }
+
+        if (c == '!') break;
+        if (!isalpha(c)) continue;
+
+        prefix += tolower(c);
+
+        vector<string> suggestions = autocomplete(root, prefix);
+
+        cout << "\nSuggestions for \"" << prefix << "\":\n";
+        if (suggestions.empty())
+            cout << " (no suggestions)\n";
+        else
+            for (string s : suggestions) cout << " - " << s << endl;
+
+        cout << endl;
+    }
+}
