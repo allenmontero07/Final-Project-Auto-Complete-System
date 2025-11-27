@@ -99,3 +99,44 @@ vector<string> autocomplete(TrieNode* root, const string &prefix) {
 
     return suggestions;
 }
+
+// ---------------- DELETE WORD HELPER ----------------
+bool deleteWordHelper(TrieNode* node, const string &word, int depth) {
+    if (!node) return false;
+
+    if (depth == word.size()) {
+        if (!node->isEndOfWord) return false;
+        node->isEndOfWord = false;
+        node->frequency = 0; // Reset frequency
+
+        for (int i = 0; i < 26; i++)
+            if (node->children[i])
+                return false; // Has children, cannot delete node
+
+        return true; // Node can be deleted
+    }
+
+    int index = word[depth] - 'a';
+    if (deleteWordHelper(node->children[index], word, depth + 1)) {
+        delete node->children[index];
+        node->children[index] = nullptr;
+
+        // Check if current node can also be deleted
+        if (!node->isEndOfWord) {
+            for (int i = 0; i < 26; i++)
+                if (node->children[i])
+                    return false;
+            return true;
+        }
+    }
+    return false;
+}
+
+// ---------------- DELETE WORD ----------------
+void deleteWord(TrieNode* root, const string &word) {
+    string normalizedWord = "";
+    for (char c : word) {
+        if (isalpha(c)) normalizedWord += tolower(c);
+    }
+    deleteWordHelper(root, normalizedWord, 0);
+}
