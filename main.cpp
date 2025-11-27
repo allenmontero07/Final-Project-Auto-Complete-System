@@ -140,3 +140,31 @@ void deleteWord(TrieNode* root, const string &word) {
     }
     deleteWordHelper(root, normalizedWord, 0);
 }
+// ---------------- PRINT ALL WORDS ----------------
+void printAllWords(TrieNode* root) {
+    vector<WordEntry> entries;
+    collectWords(root, "", entries);
+
+    cout << "\nWords in Trie:\n";
+    if (entries.empty()) {
+        cout << " (Trie is empty)\n";
+    } else {
+        for (auto &e : entries)
+            cout << " - " << e.word << " (freq: " << e.frequency << ")\n";
+    }
+}
+
+// ---------------- LOAD DICTIONARY ----------------
+void loadDictionary(TrieNode* root, const string &filename) {
+    ifstream file(filename);
+    if (!file) {
+        cout << "Could not open dictionary file '" << filename << "'.\n";
+        return;
+    }
+
+    string word;
+    while (file >> word)
+        insertWord(root, word);
+
+    cout << "Dictionary loaded successfully!\n";
+}
