@@ -1,1 +1,1 @@
-Autocomplete System using Tries: Final Project
+This system is a C++ implementation of an autocomplete and dictionary management tool built upon a Trie (Prefix Tree) data structure. It efficiently stores a dictionary of words, tracks the frequency of usage for each word, and provides rapid prefix-based search and suggestion functionality.
