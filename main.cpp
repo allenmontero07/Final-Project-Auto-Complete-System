@@ -43,3 +43,31 @@ void insertWord(TrieNode* root, const string &word) {
     node->isEndOfWord = true;
     node->frequency++;  // Increase frequency
 }
+
+// ---------------- SEARCH PREFIX ----------------
+TrieNode* searchPrefix(TrieNode* root, const string &prefix) {
+    TrieNode* node = root;
+    for (char c : prefix) {
+        if (!isalpha(c)) continue;
+        c = tolower(c);
+        int index = c - 'a';
+
+        if (!node->children[index])
+            return nullptr;
+        node = node->children[index];
+    }
+    return node;
+}
+
+// ---------------- COLLECT WORDS ----------------
+void collectWords(TrieNode* node, string currentWord, vector<WordEntry> &result) {
+    if (node->isEndOfWord)
+        result.push_back({currentWord, node->frequency});
+
+    for (int i = 0; i < 26; i++) {
+        if (node->children[i]) {
+            char nextChar = 'a' + i;
+            collectWords(node->children[i], currentWord + nextChar, result);
+        }
+    }
+}
