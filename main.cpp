@@ -199,4 +199,83 @@ void liveSuggest(TrieNode* root) {
 
         cout << endl;
     }
+}// ---------------- MAIN MENU ----------------
+int main() {
+    TrieNode* root = new TrieNode();
+
+    int choice;
+    string word, filename;
+
+    while (true) {
+        cout << "\n========== TRIE AUTOCOMPLETE MENU ==========\n";
+        cout << "1. Insert word\n";
+        cout << "2. Delete word\n";
+        cout << "3. Autocomplete (prefix search)\n";
+        cout << "4. Print all words\n";
+        cout << "5. Load dictionary from file\n";
+        cout << "6. Real-time typing suggestions\n";
+        cout << "7. Exit\n";
+        cout << "Enter choice: ";
+        
+        if (!(cin >> choice)) {
+            // Handle invalid input (e.g., non-integer)
+            cout << "Invalid input. Exiting.\n";
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            break; 
+        }
+
+        switch (choice) {
+            case 1:
+                cout << "Enter word: ";
+                cin >> word;
+                insertWord(root, word);
+                cout << "Inserted!\n";
+                break;
+
+            case 2:
+                cout << "Enter word to delete: ";
+                cin >> word;
+                deleteWord(root, word);
+                cout << "Deleted (if existed)!\n";
+                break;
+
+            case 3:
+                cout << "Enter prefix: ";
+                cin >> word;
+                {
+                    vector<string> suggestions = autocomplete(root, word);
+                    if (suggestions.empty()) {
+                        cout << "No suggestions found.\n";
+                    } else {
+                         for (string s : suggestions)
+                             cout << " - " << s << endl;
+                    }
+                }
+                break;
+
+            case 4:
+                printAllWords(root);
+                break;
+
+            case 5:
+                cout << "Enter dictionary filename (e.g., dict.txt): ";
+                cin >> filename;
+                loadDictionary(root, filename);
+                break;
+
+            case 6:
+                liveSuggest(root);
+                break;
+
+            case 7:
+                // Exit and cleanup (delete root is a minimal cleanup)
+                delete root;
+                return 0;
+
+            default:
+                cout << "Invalid choice! Please try again.\n";
+        }
+    }
+    return 0;
 }
