@@ -71,3 +71,31 @@ void collectWords(TrieNode* node, string currentWord, vector<WordEntry> &result)
         }
     }
 }
+
+// ---------------- AUTOCOMPLETE ----------------
+vector<string> autocomplete(TrieNode* root, const string &prefix) {
+    vector<WordEntry> entries;
+    vector<string> suggestions;
+
+    TrieNode* node = searchPrefix(root, prefix);
+    if (!node) return suggestions;
+
+    // Use a normalized prefix for the collected word entries
+    string normalizedPrefix = "";
+    for (char c : prefix) {
+        if (isalpha(c)) normalizedPrefix += tolower(c);
+    }
+    collectWords(node, normalizedPrefix, entries);
+
+    // Sort by highest frequency
+    sort(entries.begin(), entries.end(),
+         [](const WordEntry &a, const WordEntry &b) {
+             return a.frequency > b.frequency;
+         });
+
+    // Convert to simple string list
+    for (auto &e : entries)
+        suggestions.push_back(e.word);
+
+    return suggestions;
+}
