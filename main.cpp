@@ -27,3 +27,19 @@ struct WordEntry {
     string word;
     int frequency;
 };
+
+// ---------------- INSERT WORD ----------------
+void insertWord(TrieNode* root, const string &word) {
+    TrieNode* node = root;
+    for (char c : word) {
+        if (!isalpha(c)) continue;
+        c = tolower(c);
+        int index = c - 'a';
+
+        if (!node->children[index])
+            node->children[index] = new TrieNode();
+        node = node->children[index];
+    }
+    node->isEndOfWord = true;
+    node->frequency++;  // Increase frequency
+}
